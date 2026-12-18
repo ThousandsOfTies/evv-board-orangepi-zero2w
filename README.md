@@ -6,7 +6,7 @@ GAR Productからsubmoduleで取り込む、アプリに依存しない基板デ
 - `profiles/armbian-debian13.json`: OS・ABI・コンパイラーの選択、GPIO/SPI資源、起動順、準備方式
 - `assets/`: 必要な基板固有のDevice Tree資産（ある場合）
 
-Productは別にアプリとgar-toolsを取り込み、`product.json`でこの基板とプロファイルを選びます。
+Productは別にアプリとevv-toolsを取り込み、`product.json`でこの基板とプロファイルを選びます。
 配線、液晶の型番、ノブ操作の意味、アプリ名、デバウンス値はProductが所有します。
 SDK・コンパイラー・ROM本体は格納しません。SDKのインストール場所は個々の開発環境から渡します。
 
