@@ -1,7 +1,7 @@
 #!/bin/sh
 # Armbian USB0: Windows RNDIS networking and the existing ttyGS0 console.
 set -eu
-G=/sys/kernel/config/usb_gadget/gar_usb_link
+G=/sys/kernel/config/usb_gadget/evv_usb_link
 case "${1:-}" in
   start)
     test "$(id -u)" = 0
@@ -9,7 +9,7 @@ case "${1:-}" in
     mountpoint -q /sys/kernel/config || mount -t configfs none /sys/kernel/config
     if test -d "$G"; then
       test -n "$(cat "$G/UDC")" && exit 0
-      echo 'An incomplete gar_usb_link gadget exists; inspect it before starting.' >&2
+      echo 'An incomplete evv_usb_link gadget exists; inspect it before starting.' >&2
       exit 1
     fi
     test "$(ls -1 /sys/class/udc | wc -l)" = 1
